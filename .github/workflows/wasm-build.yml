@@ -1,0 +1,21 @@
+name: Compile and test route WebAssembly
+on:
+  push:
+    branches: [wasm-build-test]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C to WebAssembly
+        run: sh build-wasm.sh
+      - name: Test compiled WebAssembly
+        run: node test-wasm.cjs
+      - name: Export compiled WASM
+        run: |
+          echo "WASM_BASE64_BEGIN"
+          base64 -w0 route.wasm
+          echo
+          echo "WASM_BASE64_END"
