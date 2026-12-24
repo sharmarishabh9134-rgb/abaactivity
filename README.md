@@ -1,0 +1,4 @@
+# Merge Waste Collection Routes
+Requirements: GCC on PATH, Python 3, browser. Open this folder in VS Code and run `python server.py` (or `python3 server.py`). Open http://localhost:8000. The server compiles backend.c automatically. Stop with Ctrl+C.
+
+HTML/CSS/JS sends a weighted adjacency matrix and selected collection points to a local Python HTTP bridge, which executes the C backend. The C backend uses arrays, an adjacency matrix, Dijkstra shortest paths, predecessor reconstruction and greedy nearest-neighbor selection. It merges selected stops into a single route starting and ending at depot 0. Positive integer road distances are supported; zero means no edge. Enter matching distances in both directions for two-way roads. Up to 20 locations. The greedy strategy is not guaranteed to find the globally shortest tour. This is a local educational demo, not a production server.
